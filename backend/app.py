@@ -11,7 +11,7 @@ import google.generativeai as genai
 
 # Local imports
 import config
-from database import users_collection, history_collection
+from database import users_collection, history_collection,waste_collection
 from google.generativeai.types import HarmCategory, HarmBlockThreshold
 
 
@@ -53,6 +53,7 @@ def register():
     users_collection.insert_one({
         "username": data['username'],
         "email": data['email'],
+        "role":"public",
         "password": hashed_password
     })
     return jsonify({"message": "User registered successfully"}), 201
@@ -98,7 +99,7 @@ def predict():
         file.seek(0)
         img_data = file.read()
         
-        prompt = "Analyze this waste item. Identify material (Plastic, Paper, Metal, Glass,Food). Tell if it is recyclable or disposible and give 1 recycling tip."
+        prompt = "Analyze this waste item. Identify material (Plastic, Paper, Metal, Glass,Food). Tell if it is recyclable or disposible and give 1 recycling tip. "
         
         response = model.generate_content([
             prompt,
@@ -143,6 +144,36 @@ def delete_history(history_id):
             return jsonify({"message": "History deleted successfully"}), 200
         else:
             return jsonify({"message": "Item not found"}), 404
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/api/report_waste', methods=['POST'])
+def report_waste():
+    try:
+        file = request.files['file']
+        user_id = request.form.get('user_id')
+        username = request.form.get('username') # Frontend se username liya
+        lat = request.form.get('latitude')
+        lng = request.form.get('longitude')
+
+        # 1. Cloudinary Upload
+        upload_result = cloudinary.uploader.upload(file)
+        image_url = upload_result['secure_url']
+
+        # 2. Save to 'reports' Collection
+        report_data = {
+            "user_id": user_id,
+            "username": username,
+            "image_url": image_url,
+            "location": {
+                "latitude": lat,
+                "longitude": lng
+            },
+            "date": datetime.datetime.now()
+        }
+        # Aap chahein toh history_collection use karein ya naya reports_collection
+        waste_collection.insert_one(report_data) 
+        return jsonify({"message": "Successfully stored in database"}), 201
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
