@@ -1,6 +1,17 @@
+import os
 from pymongo import MongoClient
-client = MongoClient("mongodb+srv://deepraj:deepraj123@ecoscanai.h6m0b8v.mongodb.net/")
+from dotenv import load_dotenv
+
+load_dotenv()
+
+MONGO_URI = os.getenv("MONGO_URI")
+if not MONGO_URI:
+    raise ValueError("MONGO_URI is not set in the .env file")
+
+client = MongoClient(MONGO_URI)
 db = client['EcoScanAI']
+
 users_collection = db['users']
 history_collection = db['history']
 waste_collection = db['waste']
+admins = db['admins']

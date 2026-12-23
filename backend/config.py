@@ -1,8 +1,15 @@
+import os
 import cloudinary
 import cloudinary.uploader
+from dotenv import load_dotenv
+
+load_dotenv()
+
 cloudinary.config(
-    cloud_name = "daa9a4ybm",
-    api_key = "619119967742994",
-    api_secret = "zn1drOhnu484tL4aD7BZChC2ep8"
+    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key=os.getenv("CLOUDINARY_API_KEY"),
+    api_secret=os.getenv("CLOUDINARY_API_SECRET"),
+    secure=True
 )
-GEMINI_API_KEY = "AIzaSyBFQ02QGyK16aml0AavstrahWfbgTynj50"
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
