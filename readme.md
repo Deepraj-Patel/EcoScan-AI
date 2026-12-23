@@ -8,6 +8,17 @@ EcoScan AI is a full-stack AI web application that helps users identify waste it
 - **City-Wise Admin Dashboard:** Admins can filter reported waste by city, track status, and upload "after-collection" photo proof with location verification.
 - **Scan History & Auth:** JWT-based user authentication, bcrypt password hashing, and personal scan history tracking.
 
+## Screenshots
+
+### AI Waste Analysis
+![AI Waste Analysis](screenshots\waste-description.png)
+
+### WestFinder (GPS Waste Reporting)
+![WestFinder Page](screenshots/upload-waste.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
 ## Tech Stack
 - **Frontend:** React.js
 - **Backend:** Python, Flask, Flask-CORS, Flask-Bcrypt, PyJWT
