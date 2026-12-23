@@ -11,7 +11,7 @@ EcoScan AI is a full-stack AI web application that helps users identify waste it
 ## Screenshots
 
 ### AI Waste Analysis
-![AI Waste Analysis](screenshots\waste-description.png)
+![AI Waste Analysis](screenshots/waste-description.png)
 
 ### WestFinder (GPS Waste Reporting)
 ![WestFinder Page](screenshots/upload-waste.png)
